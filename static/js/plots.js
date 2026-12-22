@@ -5,9 +5,9 @@ const FONT = "'Helvetica Neue', Arial, sans-serif";
 
 const colorPalette = {
   Electric: "#4a7bb5",
-  Gas:      "#c8703a",
+  Gas:      "#4a9e6a",
   Internet: "#2d9da8",
-  Cleaning: "#4a9e6a",
+  Cleaning: "#c8703a",
 };
 
 // Year-over-year comparison palette (non-category traces)
