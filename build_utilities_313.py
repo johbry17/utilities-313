@@ -21,7 +21,6 @@ from pathlib import Path
 import gspread
 import pandas as pd
 from bs4 import BeautifulSoup
-from oauth2client.service_account import ServiceAccountCredentials
 
 # ── paths ─────────────────────────────────────────────────────────────────────
 ROOT = Path(__file__).resolve().parent
@@ -74,12 +73,7 @@ def _clean_currency(value: str) -> float | None:
 def extract_data() -> pd.DataFrame:
     """Authenticate to Google Sheets and batch-read all utility worksheet data."""
     print("  Authenticating to Google Sheets...")
-    scope = [
-        "https://spreadsheets.google.com/feeds",
-        "https://www.googleapis.com/auth/drive",
-    ]
-    creds = ServiceAccountCredentials.from_json_keyfile_name(str(CREDS_FILE), scope)
-    client = gspread.authorize(creds)
+    client = gspread.service_account(filename=str(CREDS_FILE))
     spreadsheet = client.open("Utilities 313")
 
     # exclude non-data worksheets
